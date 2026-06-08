@@ -1,25 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from './Header';
+import Footer from './Footer';
+import Card from './Card';
+import Form from './Form';
 
-function App() {
+export default function App() {
+  // Array of data for dynamic rendering
+  const projects = [
+    { id: 1, title: "Healthcare monitoring dashboard", desc: "A hardware based healthcare monitoring system." },
+    { id: 2, title: "Civic issue resolution platform", desc: "Webpage that enables citizens to report and track issues." },
+  ];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Header title="My React Sandbox" />
+      
+      <main style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
+        <h2>Dynamic Components</h2>
+        
+        {/* Dynamic Rendering: Mapping over the array */}
+        <div>
+          {projects.map(project => (
+            <Card 
+              key={project.id} 
+              title={project.title} 
+              description={project.desc} 
+            />
+          ))}
+        </div>
+
+        <Form />
+      </main>
+
+      <Footer />
     </div>
   );
 }
-
-export default App;
